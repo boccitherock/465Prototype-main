@@ -1,7 +1,5 @@
 using System;
 using System.Collections;
-using Unity.VectorGraphics;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -111,8 +109,11 @@ public class Character : MonoBehaviour
     {
       if(collision.collider == DeathPlane)
         {
-            Debug.Log("Deathplane Hit");
+            //Debug.Log("Deathplane Hit");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
 
         }
     }
@@ -170,8 +171,9 @@ public class Character : MonoBehaviour
 
 
         MyInput();
-        SpeedControl();
         StateHandler();
+
+        SpeedControl();
         
         if (grounded)
         {
@@ -201,7 +203,7 @@ public class Character : MonoBehaviour
 
 
         // jump stuff
-        if(Input.GetKey(jumpKey) && readyToJump)
+        if(Input.GetKeyDown(jumpKey) && readyToJump)
         {
             readyToJump = false;
             
@@ -289,6 +291,7 @@ public class Character : MonoBehaviour
         else
         {
             state = MovementState.air;
+
         }
 
         // check if desiredMoveSpeed has changed drastically
@@ -332,6 +335,9 @@ public class Character : MonoBehaviour
 
     private void MovePlayer()
     {
+
+        //Debug.Log($"Grounded: {grounded} | Speed: {desiredMoveSpeed} | Input: ({horizontalInput}, {verticalInput})");
+
         // Calc movement direction
         moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
     
