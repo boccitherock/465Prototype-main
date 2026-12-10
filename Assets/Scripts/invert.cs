@@ -9,11 +9,9 @@ public class InvertedSphere : MonoBehaviour
         MeshFilter meshFilter = GetComponent<MeshFilter>();
         if (meshFilter == null) return;
 
-        // Clone the mesh so you don't break the original asset
         Mesh mesh = Instantiate(meshFilter.sharedMesh);
         meshFilter.mesh = mesh;
 
-        // 1. Invert Normals
         Vector3[] normals = mesh.normals;
         for (int i = 0; i < normals.Length; i++)
         {
@@ -21,7 +19,6 @@ public class InvertedSphere : MonoBehaviour
         }
         mesh.normals = normals;
 
-        // 2. Reverse Triangles (Clockwise to Counter-Clockwise)
         int[] triangles = mesh.triangles;
         for (int i = 0; i < triangles.Length; i += 3)
         {
@@ -31,7 +28,6 @@ public class InvertedSphere : MonoBehaviour
         }
         mesh.triangles = triangles;
 
-        // 3. Fix UVs so textures aren't mirrored horizontally
         Vector2[] uvs = mesh.uv;
         for (int i = 0; i < uvs.Length; i++)
         {
